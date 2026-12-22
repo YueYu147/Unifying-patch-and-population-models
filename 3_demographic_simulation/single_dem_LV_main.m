@@ -8,22 +8,23 @@ K_m=100;
 
 d=0.1; %% death rate
 
-% % dispersal
-% dis_mode=0;
+% dispersal
+dis_mode=0;
+loopnum=1000;   %% the number of replicate runs
+max_time=100;   %% the burn-in duration
+
+%%% corresoponds to 6~8e4 birth/death events
+valid_num=1e3;   %% the number of subsequent birth or death events after which total abundance is recorded
+c_tot=-5:0.5:2;
+c_total=10.^c_tot;
+
+% % colonization
+% dis_mode=1;
 % loopnum=100;
 % max_time=100;
-% %%% corresoponds to 6~8e4 birth/death events
-% valid_num=1e3;
-% c_tot=-5:0.5:2;
+% valid_num=1;
+% c_tot=-5:0.5:-1;
 % c_total=10.^c_tot;
-
-% colonization
-dis_mode=1;
-loopnum=100;
-max_time=100;
-valid_num=1;
-c_tot=-5:0.5:-1;
-c_total=10.^c_tot;
 
 n=5;
 h=0; 

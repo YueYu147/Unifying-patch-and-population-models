@@ -13,24 +13,24 @@ e1=0.18;
 e2=0.15;
 
 
-% % dispersal
-% dis_mode=0;
-% loopnum=100;
-% max_time=200;
-% %%% corresoponds to 6~8e4 birth/death events
-% valid_num=1e3;
-% c_tot=-5:0.5:2;
-% c1_total=10.^c_tot;
-% c2_total=10.^c_tot;
+% dispersal
+dis_mode=0;
+loopnum=100;    %% the number of replicate runs
+max_time=100;   %% the burn-in duration
 
-% colonization
-dis_mode=1;
-loopnum=100;
-max_time=200;
-valid_num=1;
-c_tot=-4:0.2:-1;
+%%% corresoponds to 6~8e4 birth/death events
+c_tot=-5:0.5:2;
 c1_total=10.^c_tot;
 c2_total=10.^c_tot;
+
+% % colonization
+% dis_mode=1;
+% loopnum=100;
+% max_time=200;
+% valid_num=1;
+% c_tot=-4:0.2:-1;
+% c1_total=10.^c_tot;
+% c2_total=10.^c_tot;
 
 n=5;
 h=0;
@@ -121,7 +121,7 @@ end
 
 toc
 
-%%%%%% Plot Figures S13
+%%%%%% Plot 
 
 grade_all=State_Output(:,:,:,1)./(State_Output(:,:,:,1)+State_Output(:,:,:,2));
 grade=mean(grade_all,3);

@@ -1,4 +1,4 @@
-function invasion_growth = invasion_analysis(n, r, K, d1, d2, c1, c2, invader, dis_mode, perturb)
+function invasion_growth = invasion_analysis_LV(n, r, K, d1, d2, c1, c2, invader, dis_mode, perturb)
 
 % dis_mode=0;  %%% dispersal, mI=mE=c;
 % dis_mode=1;  %%% colonization, mI=c, mE=0;
@@ -8,7 +8,8 @@ n_sp=2;
 ExtintInterval=1;   %%% period of pulse perturbations
 tspan=[0 ExtintInterval];
 options=[];
-final_time=1e4;     %%% numbers of pulse perturbations
+final_time=1e3;     %%% numbers of pulse perturbations
+ext_ratio=0.6;      %%% survival fraction after a pulse perturbation
 
 
 if invader == 2

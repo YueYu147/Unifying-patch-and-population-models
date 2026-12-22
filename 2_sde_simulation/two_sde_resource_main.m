@@ -37,12 +37,12 @@ for rho_index=1:length(rho_all)
         parfor c2_index=1:length(c2_tot)
             c2=c2_total(c2_index);
 
-%             dis_mode=0;  %%% dispersal, mI=mE=c;
-%             mI1=c1; mE1=c1;
-%             mI2=c2; mE2=c2;
-            % dis_mode=1;  %%% colonization, mI=c, mE=0;
-            mI1=c1; mE1=0;
-            mI2=c2; mE2=0;
+            dis_mode=0;  %%% dispersal, mI=mE=c;
+            mI1=c1; mE1=c1;
+            mI2=c2; mE2=c2;
+            % % dis_mode=1;  %%% colonization, mI=c, mE=0;
+            % mI1=c1; mE1=0;
+            % mI2=c2; mE2=0;
 
             drift = @(t, X) consumer_drift(t, X, n_sp, e1, e2, mu, K, d, a, A, mI1, mE1, mI2, mE2, n);
 

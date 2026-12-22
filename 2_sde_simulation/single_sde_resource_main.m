@@ -33,16 +33,16 @@ for rho_index=1:length(rho_all)
         c1=c1_total(c1_index);
 
         %%% dispersal, mI=mE=c;
-        % mI1=c1; mE1=c1;
-        %%% colonization, 
-        mI1=c1; mE1=0;
+        mI1=c1; mE1=c1;
+        % %%% colonization, 
+        % mI1=c1; mE1=0;
         %%% by default
         mI2=0; mE2=0;
 
         Sigma_patch = sigma^2 * ( (1-rho)*eye(n) + rho*ones(n) );
         L = chol(Sigma_patch, 'lower');
         Lbig = [L; zeros(n, n)];
-        drift = @(t, X) consumer_drift(t, X, n_sp, e1, e2, mu, K, d, a, A, mI1, mE1, mI1, mE2, n);
+        drift = @(t, X) consumer_drift(t, X, n_sp, e1, e2, mu, K, d, a, A, mI1, mE1, mI2, mE2, n);
         diffusion = @(t, X) diag([ X(1:n) ; zeros(n,1) ]) * Lbig;
         X0 = [ ones(n,1); A(:) ];
         model = sde(drift, diffusion, 'StartTime', 0, 'StartState', X0);

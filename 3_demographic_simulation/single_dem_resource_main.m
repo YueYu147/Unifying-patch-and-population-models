@@ -15,10 +15,11 @@ e1=0.15;
 
 % dispersal
 dis_mode=0;
-loopnum=1000;
-max_time=200;
+loopnum=1000;   %% the number of replicate runs
+max_time=100;   %% the burn-in duration
+
 %%% corresoponds to 6~8e4 birth/death events
-valid_num=1e3;
+valid_num=1e3;   %% the number of subsequent birth or death events after which total abundance is recorded
 c_tot=-5:0.5:2;
 c_total=10.^c_tot;
 
@@ -152,7 +153,7 @@ end
 
 toc
 
-%%%%% Plot Figures S5
+%%%%% Plot 
 
 q25 = prctile(State_Output, 25, 2);
 q75 = prctile(State_Output, 75, 2);

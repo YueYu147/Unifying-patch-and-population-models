@@ -80,7 +80,7 @@ end
 
 toc
 
-% plot Figures 2c, f 
+% plot Figure S1
 
 Biomass_stan=nan(3, length(c1_tot));   %%% change in metapopulation size
 

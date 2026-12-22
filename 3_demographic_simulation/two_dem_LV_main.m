@@ -8,13 +8,13 @@ K_m=100;
 d1=0.1;
 d2=0.25;  
 
-% %%% dispersal
-% dis_mode=0;
-% c_tot=-5:0.5:2;
+%%% dispersal
+dis_mode=0;
+c_tot=-5:0.5:2;
 
 % %%% colonization
-dis_mode=1;
-c_tot=-4:0.2:-1;
+% dis_mode=1;
+% c_tot=-4:0.2:-1;
 
 c1_total=10.^c_tot;
 c2_total=10.^c_tot;
@@ -27,8 +27,8 @@ h=0;
 K=K_m*ones(n,1)+h*K_m*(-2:2)';  %%% to be adjusted if n \neq 5
 r=r_m*ones(n,1)+h*0.8*r_m*(-2:2)';  %%% to be adjusted if n \neq 5
 
-loopnum=100;
-max_time=100;
+loopnum=100;    %% the number of replicate runs
+max_time=100;   %% the burn-in duration
 options=[];
 
 State_Output=nan(length(c1_total), length(c2_total), loopnum, 2);
@@ -110,7 +110,7 @@ end
 toc
 
 
-%%%%%% Plot Figures S11 and S12
+%%%%%% Plot
 
 grade_all=State_Output(:,:,:,1)./(State_Output(:,:,:,1)+State_Output(:,:,:,2));
 grade=mean(grade_all,3);

@@ -83,7 +83,7 @@ end
 toc
 
 
-% plot Figures 2a, b, d, e 
+% plot Figure 3 
 
 Biomass_stan=nan(3, length(c1_tot));
 

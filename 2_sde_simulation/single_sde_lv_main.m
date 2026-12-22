@@ -51,7 +51,7 @@ Biomass_mean=Biomass(:, 1,:);
 % fname_mat = sprintf('single_sde_lv_h_%g_sigma_%g.mat', h, sigma);
 % save(fname_mat)
 
-% plot Figures 3 and S1
+% plot 
 %%%% rho=0
 plot(c1_tot, reshape(Biomass_mean(1, :, :), length(c1_tot), 1), 'LineWidth', 3, 'Color', [0.2 0.31 0.36], 'MarkerSize', 6);
 hold on

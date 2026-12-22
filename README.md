@@ -1,101 +1,60 @@
 # Unifying-patch-and-population-models
 
 
-MATLAB code in the manuscript "*Reconciling contrasting predictions from patch- and population-based spatial models*".
+Matlab code in the manuscript *"Reconciling contrasting predictions from patch- and population-based spatial models"*.
+
+
+The tables below identify which scripts correspond to each analysis. To reproduce a particular panel, please check the scenario and dispersal-rate grid against the relevant figure caption and Appendix S1, Table S1. The default settings and parameters do not cover every panel.
 
 
 ## 1. Deterministic dynamics with pulse perturbations
 
 
-Folder: [`Code/1_deterministic_simulation/`]
+Folder: [`1_deterministic_simulation/`](1_deterministic_simulation/)
 
 
-1. "single_det_LV_main": 
-This file is the main MATLAB code for single-species deterministic Lotka-Volterra model, where perturbations were implemented as external catastrophic events. Figures 2a, b, d, e can be generated using this code.
+| Main script | Analysis | Figures |
+| --- | --- | --- |
+| [`single_det_LV_main.m`](1_deterministic_simulation/single_det_LV_main.m) | Single-species logistic model | 3 |
+| [`single_det_resource_main.m`](1_deterministic_simulation/single_det_resource_main.m) | Single-species resource competition model | S1 |
+| [`two_det_LV_invasion_main.m`](1_deterministic_simulation/two_det_LV_invasion_main.m) | Mutual invasion in the Lotka–Volterra model | 5, S7a–c |
+| [`two_det_LV_main.m`](1_deterministic_simulation/two_det_LV_main.m) | Two-species Lotka–Volterra model: relative and absolute abundance | S6, S7d–i |
+| [`two_det_resource_invasion_main.m`](1_deterministic_simulation/two_det_resource_invasion_main.m) | Mutual invasion in the resource competition model | S8a–c |
+| [`two_det_resource_main.m`](1_deterministic_simulation/two_det_resource_main.m) | Two-species consumer–resource model: relative and absolute abundance | S8d–i |
 
 
-2. "two_det_LV_main":
-This file is the main MATLAB code for two-species deterministic Lotka-Volterra model, where perturbations were implemented as external catastrophic events. Figures 4 and S6 can be generated using this code.
-
-
-3. "det_LV_ode":
-This file is a defined function included in files "single_det_LV_main" and "two_det_LV_main".
-
-
-4. "single_det_resource_main": 
-This file is the main MATLAB code for single-species deterministic resource competition model, where perturbations were implemented as external catastrophic events. Figures 2c, f can be generated using this code.
- 
-
-5. "two_det_resource_main": 
-This file is the main MATLAB code for two-species deterministic resource competition model, where perturbations were implemented as external catastrophic events. Figure S7 can be generated using this code.
-
-
-6. "det_resource_ode": 
-This file is a defined function included in files "single_det_resource_main" and "two_det_resource_main".
-
-
-7. "two_det_LV_invasion_main": This file is the main MATLAB code for two-species deterministic Lotka-Volterra model, where perturbations were implemented as external catastrophic events. Coexistence is evaluated through mutual invasion analysis. Figure S14 can be generated using this code.
-
-
-8. "invasion_analysis": This file is a defined function included in files "two_det_LV_invasion_main".
+**Supporting functions:** [`det_LV_ode.m`](1_deterministic_simulation/det_LV_ode.m) and [`det_resource_ode.m`](1_deterministic_simulation/det_resource_ode.m) define the ODEs. [`invasion_analysis_LV.m`](1_deterministic_simulation/invasion_analysis_LV.m) and [`invasion_analysis_resource.m`](1_deterministic_simulation/invasion_analysis_resource.m) compute invader growth for the two models.
 
 
 ## 2. Dynamics with environmental stochasticity
 
 
-Folder: [`Code/2_sde_simulation/`]
+Folder: [`2_sde_simulation/`](2_sde_simulation/)
 
 
-1. "single_sde_LV_main": 
-This file is the main MATLAB code for single-species Lotka-Volterra model, where perturbations arise from environmental stochasticity. Figures 3 and S1 can be generated using this code.
+| Main script | Analysis | Figures |
+| --- | --- | --- |
+| [`single_sde_lv_main.m`](2_sde_simulation/single_sde_lv_main.m) | Single-species logistic model | 4a–b, S2 |
+| [`single_sde_resource_main.m`](2_sde_simulation/single_sde_resource_main.m) | Single-species resource competition model | S3 |
+| [`two_sde_lv_main.m`](2_sde_simulation/two_sde_lv_main.m) | Two-species Lotka–Volterra model | S9, S10 |
+| [`two_sde_resource_main.m`](2_sde_simulation/two_sde_resource_main.m) | Two-species resource competition model | S11 |
 
 
-2. "two_sde_LV_main": 
-This file is the main MATLAB code for two-species Lotka-Volterra model, where perturbations arise from environmental stochasticity. Figures S8 and S9 can be generated using this code.
-
-
-3. "LV_sde": 
-This file is a defined function included in files "single_sde_LV_main" and "two_sde_LV_main".
-
-
-4. "single_sde_resource_main": 
-This file is the main MATLAB code for single-species resource cmpetition model, where perturbations arise from environmental stochasticity. Figure S2 can be generated using this code.
-
-
-5. "two_sde_resource_main": 
-This file is the main MATLAB code for two-species resource cmpetition model, where perturbations arise from environmental stochasticity. Figure S10 can be generated using this code.
-
-
-6. "consumer_drift": 
-This file is a defined function included in files "single_sde_resource_main" and "two_sde_resource_main".
+**Supporting functions:** [`LV_sde.m`](2_sde_simulation/LV_sde.m) runs the logistic and Lotka–Volterra SDE simulations. [`consumer_drift.m`](2_sde_simulation/consumer_drift.m) defines the drift for the consumer–resource SDEs.
 
 
 ## 3. Dynamics with demographic stochasticity
 
 
-Folder: [`Code/3_demographic_simulation/`]
+Folder: [`3_demographic_simulation/`](3_demographic_simulation/)
 
 
-1. "single_dem_LV_main":
-This file is the main MATLAB code for single-species Lotka-Volterra model, where perturbations arise from demographic stochasticity. Figures S3 and S4 can be generated using this code.
+| Main script | Analysis | Figures |
+| --- | --- | --- |
+| [`single_dem_LV_main.m`](3_demographic_simulation/single_dem_LV_main.m) | Single-species logistic model | 4c–d, S4 |
+| [`single_dem_resource_main.m`](3_demographic_simulation/single_dem_resource_main.m) | Single-species resource competition model | S5 |
+| [`two_dem_LV_main.m`](3_demographic_simulation/two_dem_LV_main.m) | Two-species Lotka–Volterra model | S12, S13 |
+| [`two_dem_resource_main.m`](3_demographic_simulation/two_dem_resource_main.m) | Two-species resource competition model | S14 |
 
 
-2. "two_dem_LV_main":
-This file is the main MATLAB code for two-species Lotka-Volterra model, where perturbations arise from demographic stochasticity. Figures S11 and S12 can be generated using this code.
-
-
-3. "dem_LV_dispersal":
-This file is a defined function included in files "single_dem_LV_main" and "two_dem_LV_main".
-
-
-4. "single_dem_resource_main":
-This file is the main MATLAB code for single-species resource competition model, where perturbations arise from demographic stochasticity. Figures S5 can be generated using this code.
-
-
-5. "two_dem_resource_main":
-This file is the main MATLAB code for two-species resource competition model, where perturbations arise from demographic stochasticity. Figures S13 can be generated using this code.
-
-
-6. "dem_resource_dispersal":
-This file is a defined function included in files "single_dem_resource_main" and "two_dem_resource_main".
-
+**Supporting functions:** [`dem_LV_dispersal.m`](3_demographic_simulation/dem_LV_dispersal.m) defines dispersal between birth and death events. [`dem_resource_dispersal.m`](3_demographic_simulation/dem_resource_dispersal.m) defines continuous resource dynamics.
