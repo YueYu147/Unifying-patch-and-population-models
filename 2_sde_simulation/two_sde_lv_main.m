@@ -9,16 +9,16 @@ K_m=15;
 d1=0.1;
 d2=0.15;
 
-c1_tot=-3:0.5:2;
-c1_total=10.^c1_tot;
+c1_tot=-3:0.5:2;   %%% log10(m_1) grid (main text Eq. 3)
+c1_total=10.^c1_tot;   %%% m_1, per-capita dispersal rate of species 1
 
-c2_tot=-3:0.5:2;
-c2_total=10.^c2_tot;
+c2_tot=-3:0.5:2;   %%% log10(m_2) grid (main text Eq. 3)
+c2_total=10.^c2_tot;   %%% m_2, per-capita dispersal rate of species 2
 
 h=0;
-sigma=0.7;
-rho_all=[0 0.3 0.5];
-rho_sp=0.9;
+sigma=0.7;   %%% environmental noise standard deviation (Appendix S1, Section S2)
+rho_all=[0 0.3 0.5];   %%% rho_E, between-patch correlation for the same species
+rho_sp=0.9;   %%% rho_S, between-species correlation within a patch
 
 K=K_m*ones(n,1)+h*K_m*(-2:2)';  %%% to be adjusted if n \neq 5
 % r=r_m*ones(n,1)+h*0.8*r_m*(-2:2)';  %%% to be adjusted if n \neq 5

@@ -14,7 +14,6 @@ d2=0.105;  %%% mortality rate of species 2
 
 h=0.1;     %%% (if spatially heterogeneous) variation in K (and r)
 % h=0;     %%% (if spatially homogenous)
-ext_ratio=0.6;   %%% survival fraction after a pulse perturbation
 
 K=K_m*ones(n,1)+h*K_m*(-2:2)';  
 %%% spatially heteogenous carrying capacity, need to adjust if n \neq 5
@@ -25,13 +24,13 @@ r=r_m*ones(n,1)+h*0.8*r_m*(-2:2)';
 dis_mode=0;  %%% dispersal, mI=mE=c;
 % dis_mode=1;  %%% colonization, mI=c, mE=0;
 
-perturb=0;
+perturb=0;   %%% 0 = no pulses; 1 = asynchronous pulses (tau and P in invasion_analysis_LV)
 
-c1_tot=-1:0.1:3;    
-c1_total=10.^c1_tot;   %%% dispersal rate of species 1
+c1_tot=-1:0.1:3;   %%% log10(m_1) grid (main text Eq. 3)
+c1_total=10.^c1_tot;   %%% m_1, per-capita dispersal rate of species 1
 
-c2_tot=-1:0.1:3;
-c2_total=10.^c2_tot;   %%% dispersal rate of species 2
+c2_tot=-1:0.1:3;   %%% log10(m_2) grid (main text Eq. 3)
+c2_total=10.^c2_tot;   %%% m_2, per-capita dispersal rate of species 2
 
 invasion_growth_1=nan(length(c1_tot), length(c2_tot));
 invasion_growth_2=nan(length(c1_tot), length(c2_tot));

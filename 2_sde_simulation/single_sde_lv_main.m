@@ -12,13 +12,13 @@ K_m=15;    %%% mean of carrying capacity
 d1=0.1;    %%% mortality rate of species 1
 d2=0.105;  %%% mortality rate of species 2
 
-c1_tot=-3:0.5:2;
-c1_total=10.^c1_tot;   %%% movement (dispersal/colonization) rate of species 1
-c2=0;   %%% movement (dispersal/colonization) rate of species 2
+c1_tot=-3:0.5:2;   %%% log10(m_1) grid (main text Eq. 3)
+c1_total=10.^c1_tot;   %%% m_1, per-capita dispersal rate of species 1
+c2=0;   %%% m_2, unused in the single-species model
 
 h=0;   %%% variation in K (and r)
-sigma=0.7;
-rho_all=[0 0.3 0.5];
+sigma=0.7;   %%% environmental noise standard deviation (Appendix S1, Section S2)
+rho_all=[0 0.3 0.5];   %%% rho_E, between-patch correlation for the same species
 
 K=K_m*ones(n,1)+h*K_m*(-2:2)';  %%% to be adjusted if n \neq 5
 % r=r_m*ones(n,1)+h*0.8*r_m*(-2:2)';  %%% to be adjusted if n \neq 5

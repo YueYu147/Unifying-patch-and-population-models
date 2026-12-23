@@ -6,23 +6,23 @@ tic
 n_sp=1;
 n=5;
 
-e1=0.15;
-e2=0.15;
-d=0.5;
-a=0.5;
-K=20;
-mu=10;
-A_m=100;
+e1=0.15;   %%% e_1, resource conversion efficiency (Appendix S1, Eq. S1.1)
+e2=0.15;   %%% e_2, unused in the single-species model
+d=0.5;    %%% per-capita mortality rate shared by consumers (Appendix S1, Eq. S1.1)
+a=0.5;    %%% resource turnover rate (Eq. S1.2)
+R_0=20;   %%% shared half-saturation constant (Appendix S1, Eqs. S1.1-S1.2)
+mu=10;    %%% maximum resource uptake rate in the Monod function
+A_m=100;  %%% mean of the patch resource supply concentrations A_i
 
-c1_tot=-5:0.5:-1;
-c1_total=10.^c1_tot;
+c1_tot=-5:0.5:-1;   %%% log10(m_1) grid (main text Eq. 3)
+c1_total=10.^c1_tot;   %%% m_1, per-capita dispersal rate
 c2=0;
 
 h=0.3;
-sigma=0.5;
-rho_all=[0 0.3 0.5];
+sigma=0.5;   %%% environmental noise standard deviation (Appendix S1, Section S2)
+rho_all=[0 0.3 0.5];   %%% rho_E, between-patch correlation for the same species
 
-A=A_m*ones(n,1)+h*A_m*(-2:2)';  %%% to be adjusted if n \neq 5
+A=A_m*ones(n,1)+h*A_m*(-2:2)';  %%% A_i in Eq. S1.2; offsets are for n = 5
 
 Biomass=nan(3, 3, length(c1_total));   %%% rho / mean, q25, q75 / c
 
@@ -42,7 +42,7 @@ for rho_index=1:length(rho_all)
         Sigma_patch = sigma^2 * ( (1-rho)*eye(n) + rho*ones(n) );
         L = chol(Sigma_patch, 'lower');
         Lbig = [L; zeros(n, n)];
-        drift = @(t, X) consumer_drift(t, X, n_sp, e1, e2, mu, K, d, a, A, mI1, mE1, mI2, mE2, n);
+        drift = @(t, X) consumer_drift(t, X, n_sp, e1, e2, mu, R_0, d, a, A, mI1, mE1, mI2, mE2, n);
         diffusion = @(t, X) diag([ X(1:n) ; zeros(n,1) ]) * Lbig;
         X0 = [ ones(n,1); A(:) ];
         model = sde(drift, diffusion, 'StartTime', 0, 'StartState', X0);

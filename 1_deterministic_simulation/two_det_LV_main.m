@@ -13,7 +13,7 @@ d2=0.105;  %%% mortality rate of species 2
 
 h=0.1;     %%% (if spatially heterogeneous) variation in K (and r)
 % h=0;     %%% (if spatially homogenous)
-ext_ratio=0.6;   %%% survival fraction after a pulse perturbation
+P=0.4;   %%% fraction removed from the disturbed patch when pulses are enabled (Eq. 4)
 
 K=K_m*ones(n,1)+h*K_m*(-2:2)';  
 %%% spatially heteogenous carrying capacity, need to adjust if n \neq 5
@@ -21,17 +21,17 @@ K=K_m*ones(n,1)+h*K_m*(-2:2)';
 r=r_m*ones(n,1)+h*0.8*r_m*(-2:2)'; 
 % %%% (if) spatially heteogenous growth rate, need to adjust if n \neq 5
 
-ExtintInterval=1;   %%% period of pulse perturbations
-tspan=[0 ExtintInterval];
+tau=1;   %%% time between pulses when enabled (Eq. 4); otherwise the integration interval
+tspan=[0 tau];
 options=[];
 
-final_time=1e4;     %%% numbers of pulse perturbations
+final_time=1e4;   %%% number of integration intervals of length tau
 
-c1_tot=-1:0.2:3;    
-c1_total=10.^c1_tot;   %%% movement (dispersal/colonization) rate of species 1
+c1_tot=-1:0.2:3;   %%% log10(m_1) grid (main text Eq. 3)
+c1_total=10.^c1_tot;   %%% m_1, per-capita dispersal rate of species 1
 
-c2_tot=-1:0.2:3;
-c2_total=10.^c2_tot;   %%% movement (dispersal/colonization) rate of species 2
+c2_tot=-1:0.2:3;   %%% log10(m_2) grid (main text Eq. 3)
+c2_total=10.^c2_tot;   %%% m_2, per-capita dispersal rate of species 2
 
 Biomass=nan(length(c1_tot), length(c2_tot), 2*n);   %%% biomass of each species on each patch
 
@@ -55,18 +55,10 @@ for c1_index=1:length(c1_tot)
                 Biomass(c1_index, c2_index, :)=y0;
             end
 
-            % %%% (if) asynchronous perturbations
-            % ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            % if ExtincIndex == 0
-            %     ExtincIndex = n;
-            % end
-            % y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;   
-            % %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            % y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            % %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
-
-            % %%% (if) synchronous perturbations (original version)
-            % y0=y0*(1-(1-ext_ratio)/n);
+            % Optional asynchronous pulse (Eq. 4); disabled for SPA.
+            % pulse_patch = 1 + mod(i-1,n);   %%% i_q, with q = i
+            % y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            % y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
         end
 

@@ -8,29 +8,29 @@ n=5;       %%% number of patches
 
 e1=0.1505;   %%% resource conversion efficiency of species 1
 e2=0.15;     %%% resource conversion efficiency of species 2
-m=0.5;       %%% mortality rate (d in Equation 3a of maintext) 
+d=0.5;       %%% per-capita mortality rate shared by consumers (Appendix S1, Eq. S1.1)
 a=0.5;       %%% resource supply turnover rate
-K=20;        %%% half-saturation constant (R_K in Equation 3a of maintext)  
-mu=10;       %%% maximum growth rate
-A_m=100;     %%% mean of resource supply concentration
+R_0=20;      %%% half-saturation constant shared by consumers (Appendix S1, Eqs. S1.1-S1.2)
+mu=10;       %%% maximum resource uptake rate in the Monod function
+A_m=100;     %%% mean of the patch resource supply concentrations A_i
 
 h=0.3;   %%% (if spatially heterogeneous) variation in A
 % h=0;   %%% if spatially homogenous
-ext_ratio=0.6;   %%% survival fraction after an asynchronous perturbation
+P=0.4;   %%% fraction of consumers removed when pulses are enabled (main text Eq. 4)
 
 A=A_m*ones(n,1)+h*A_m*(-2:2)';
-%%% spatially heteogenous resource supply concentration, need to adjust if n \neq 5
+%%% A_i in Eq. S1.2; offsets are for n = 5
 
-ExtintInterval=1;   %%% period of pulse perturbations
-tspan=[0 ExtintInterval];
+tau=1;   %%% time between pulses when enabled (Eq. 4); otherwise the integration interval
+tspan=[0 tau];
 options=[];
-final_time=1e5;   %%% number of pulse perturbations
+final_time=1e5;   %%% number of integration intervals of length tau
 
-c1_tot=-3:0.2:1;
-c1_total=10.^c1_tot;    %%% movement (dispersal/colonization) rate of species 1
+c1_tot=-3:0.2:1;   %%% log10(m_1) grid (main text Eq. 3)
+c1_total=10.^c1_tot;   %%% m_1, per-capita dispersal rate of species 1
 
-c2_tot=-3:0.2:1;
-c2_total=10.^c2_tot;    %%% movement (dispersal/colonization) rate of species 2
+c2_tot=-3:0.2:1;   %%% log10(m_2) grid (main text Eq. 3)
+c2_total=10.^c2_tot;   %%% m_2, per-capita dispersal rate of species 2
 
 Biomass=nan(length(c1_tot), length(c2_tot), 2*n);   %%% biomass of species on each patch
 
@@ -47,25 +47,17 @@ for c1_index=1:length(c1_tot)
             dis_mode=0;  %%% dispersal, mI=mE=c;
             % dis_mode=1;  %%% colonization, mI=c, mE=0;
 
-            [t,y]=ode45('det_resource_ode',tspan,y0,options,n_sp,n,c1,c2,e1,e2,m,a,A,mu,K,dis_mode);   %%% ode simulation
+            [t,y]=ode45('det_resource_ode',tspan,y0,options,n_sp,n,c1,c2,e1,e2,d,a,A,mu,R_0,dis_mode);   %%% ode simulation
             y0=y(length(t),:);   %%% resulting state as the initial condition for the subsequent timestep
 
             if i==final_time
                 Biomass(c1_index, c2_index, :) = y0(1:2*n);
             end
 
-            % %%% asynchronous perturbations
-            % ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            % if ExtincIndex == 0
-            %     ExtincIndex = n;
-            % end
-            % y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;
-            % %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            % y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            % %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
-
-            % %%% synchronous perturbations (original version)
-            % y0=y0*(1-(1-ext_ratio)/n);
+            % Optional asynchronous pulse (Eq. 4); disabled for SPA. R_i is unchanged.
+            % pulse_patch = 1 + mod(i-1,n);   %%% i_q, with q = i
+            % y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            % y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
         end
 

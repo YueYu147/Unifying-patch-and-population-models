@@ -2,14 +2,15 @@ function invasion_growth = invasion_analysis_LV(n, r, K, d1, d2, c1, c2, invader
 
 % dis_mode=0;  %%% dispersal, mI=mE=c;
 % dis_mode=1;  %%% colonization, mI=c, mE=0;
-% perturb=1 means there are asynchronous perturbations
+% c1 and c2 correspond to m_1 and m_2 (main text Eq. 3).
+% perturb=1 enables asynchronous pulse perturbations (main text Eq. 4).
 
 n_sp=2;
-ExtintInterval=1;   %%% period of pulse perturbations
-tspan=[0 ExtintInterval];
+tau=1;               %%% time between successive pulses; each patch is hit every n*tau
+tspan=[0 tau];
 options=[];
-final_time=1e3;     %%% numbers of pulse perturbations
-ext_ratio=0.6;      %%% survival fraction after a pulse perturbation
+final_time=1e3;      %%% number of intervals of length tau in each preparatory stage
+P=0.4;               %%% fraction removed from the disturbed patch; survival is 1-P
 
 
 if invader == 2
@@ -25,14 +26,9 @@ if invader == 2
         y0=y(length(t),:);   %%% resulting state as the initial condition for the subsequent timestep
 
         if perturb == 1
-            ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            if ExtincIndex == 0
-                ExtincIndex = n;
-            end
-            y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
+            pulse_patch = 1 + mod(i-1,n);   %%% i_q in Eq. 4, with q = i
+            y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
         end 
 
@@ -50,14 +46,9 @@ if invader == 2
         y0=y(length(t),:);
 
         if perturb == 1
-            ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            if ExtincIndex == 0
-                ExtincIndex = n;
-            end
-            y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
+            pulse_patch = 1 + mod(i-1,n);
+            y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
         end 
 
@@ -76,14 +67,9 @@ if invader == 2
         y0=y(length(t),:);
 
         if perturb == 1
-            ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            if ExtincIndex == 0
-                ExtincIndex = n;
-            end
-            y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
+            pulse_patch = 1 + mod(i-1,n);
+            y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
 
         end 
@@ -111,14 +97,9 @@ if invader == 1
         y0=y(length(t),:);   %%% resulting state as the initial condition for the subsequent timestep
 
         if perturb == 1
-            ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            if ExtincIndex == 0
-                ExtincIndex = n;
-            end
-            y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
+            pulse_patch = 1 + mod(i-1,n);
+            y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
 
         end 
@@ -137,14 +118,9 @@ if invader == 1
         y0=y(length(t),:);
 
         if perturb == 1
-            ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            if ExtincIndex == 0
-                ExtincIndex = n;
-            end
-            y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
+            pulse_patch = 1 + mod(i-1,n);
+            y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
 
         end 
@@ -164,14 +140,9 @@ if invader == 1
         y0=y(length(t),:);
 
         if perturb == 1
-            ExtincIndex = rem(i,n);   %%% the patch being disturbed
-            if ExtincIndex == 0
-                ExtincIndex = n;
-            end
-            y0(ExtincIndex)=y0(ExtincIndex)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 1 is removed due to perturbation
-            y0(ExtincIndex+n)=y0(ExtincIndex+n)*ext_ratio;
-            %%% fraction (1-ext_ratio) of species 2 is removed due to perturbation
+            pulse_patch = 1 + mod(i-1,n);
+            y0(pulse_patch)=y0(pulse_patch)*(1-P);
+            y0(pulse_patch+n)=y0(pulse_patch+n)*(1-P);
 
 
         end 

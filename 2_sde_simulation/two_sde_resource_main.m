@@ -6,25 +6,25 @@ tic
 n_sp=2;
 n=5;
 
-e1=0.16;
-e2=0.15;
-d=0.5;
-a=0.5;
-K=20;
-mu=10;
-A_m=100;
+e1=0.16;   %%% e_1, resource conversion efficiency of species 1 (Appendix S1, Eq. S1.1)
+e2=0.15;   %%% e_2, resource conversion efficiency of species 2
+d=0.5;    %%% per-capita mortality rate shared by consumers (Appendix S1, Eq. S1.1)
+a=0.5;    %%% resource turnover rate (Eq. S1.2)
+R_0=20;   %%% shared half-saturation constant (Appendix S1, Eqs. S1.1-S1.2)
+mu=10;    %%% maximum resource uptake rate in the Monod function
+A_m=100;  %%% mean of the patch resource supply concentrations A_i
 
-c1_tot=-5:0.5:-1;
-c1_total=10.^c1_tot;
-c2_tot=-5:0.5:-1;
-c2_total=10.^c2_tot;
+c1_tot=-5:0.5:-1;   %%% log10(m_1) grid (main text Eq. 3)
+c1_total=10.^c1_tot;   %%% m_1, per-capita dispersal rate of species 1
+c2_tot=-5:0.5:-1;   %%% log10(m_2) grid (main text Eq. 3)
+c2_total=10.^c2_tot;   %%% m_2, per-capita dispersal rate of species 2
 
 h=0.3;
-sigma=0.5;
-rho_all=[0 0.3 0.5];
-rho_sp=0.9;
+sigma=0.5;   %%% environmental noise standard deviation (Appendix S1, Section S2)
+rho_all=[0 0.3 0.5];   %%% rho_E, between-patch correlation for the same species
+rho_sp=0.9;   %%% rho_S, between-species correlation within a patch
 
-A=A_m*ones(n,1)+h*A_m*(-2:2)';  %%% to be adjusted if n \neq 5
+A=A_m*ones(n,1)+h*A_m*(-2:2)';  %%% A_i in Eq. S1.2; offsets are for n = 5
 
 Biomass=nan(3, 3, 2, length(c1_total), length(c2_total));   %%% rho / mean, q25, q75 / species / c1 / c2
 
@@ -44,7 +44,7 @@ for rho_index=1:length(rho_all)
             % mI1=c1; mE1=0;
             % mI2=c2; mE2=0;
 
-            drift = @(t, X) consumer_drift(t, X, n_sp, e1, e2, mu, K, d, a, A, mI1, mE1, mI2, mE2, n);
+            drift = @(t, X) consumer_drift(t, X, n_sp, e1, e2, mu, R_0, d, a, A, mI1, mE1, mI2, mE2, n);
 
             Sigma_species = [1, rho_sp; rho_sp, 1];
             Sigma_patch = (1-rho)*eye(n) + rho*ones(n);

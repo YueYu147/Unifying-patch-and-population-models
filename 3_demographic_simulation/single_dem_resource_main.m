@@ -4,24 +4,22 @@ clc
 tic
 
 e=0.15;
-m=0.5;
-a=1;
-K=50;
-mu=10;
-A_m=300;
-gamma=1;
-e1=0.15;
+d=0.5;      %%% shared per-capita consumer mortality (Appendix S1, Eq. S1.1)
+a=1;        %%% resource turnover rate (Appendix S1, Eq. S1.2)
+R_0=50;     %%% shared half-saturation constant (Appendix S1, Eqs. S1.1-S1.2)
+mu=10;      %%% maximum resource uptake rate in the Monod function
+A_m=300;    %%% mean of the patch resource supply concentrations A_i
+gamma=1;    %%% rate multiplier; set to 1 for the manuscript simulations
+e1=0.15;    %%% e_1, resource conversion efficiency (Eq. S1.1)
 
 
 % dispersal
 dis_mode=0;
-loopnum=1000;   %% the number of replicate runs
-max_time=100;   %% the burn-in duration
-
-%%% corresoponds to 6~8e4 birth/death events
-valid_num=1e3;   %% the number of subsequent birth or death events after which total abundance is recorded
-c_tot=-5:0.5:2;
-c_total=10.^c_tot;
+loopnum=1000;   %%% independent replicate runs per dispersal rate (Appendix S1, Section S3)
+max_time=100;   %%% burn-in threshold in model time units, not an event count
+valid_num=1e3;   %%% post-burn-in birth/death events per run; record total abundance after each event
+c_tot=-5:0.5:2;   %%% log10(m_1) grid (main text Eq. 3)
+c_total=10.^c_tot;   %%% m_1, per-capita dispersal rate
 
 % % colonization
 % dis_mode=1;
@@ -32,11 +30,9 @@ c_total=10.^c_tot;
 % c_total=10.^c_tot;
 
 n=5;
-h=0; 
-%%%% scenario 1: h=0;
-%%%% scenario 3: h=0.3;
+h=0;   %%% TEM_dem: homogeneous resource supply; use h=0.3 for SPA_TEM_dem
 
-A=A_m*ones(n,1)+h*A_m*(-2:2)';  %%% to be adjusted if n \neq 5
+A=A_m*ones(n,1)+h*A_m*(-2:2)';  %%% A_i in Eq. S1.2; offsets are for n = 5
 options=[];
 c2=0;
 
@@ -62,17 +58,17 @@ for loop=1:loopnum
 
             N1=state(:,1);
             R=state(:,2);
-            growth=gamma*N1.*e1*mu.*R./(K+R);
-            death=gamma*N1*m;
+            growth=gamma*N1.*e1*mu.*R./(R_0+R);
+            death=gamma*N1*d;
             propen=[growth; death];
 
             time_rand=unifrnd(0, 1, 2*n, 1);
-            tau=abs(log(time_rand)./propen);
-            [mintau, minindex]=min(tau);
+            event_waits=abs(log(time_rand)./propen);   %%% candidate waiting times
+            [next_event_time, minindex]=min(event_waits);
 
-            tspan=[0 mintau];
+            tspan=[0 next_event_time];
             y0=[state(:,1); state(:,2);];
-            [t,y]=ode45('dem_resource_dispersal',tspan,y0,options,n,1,c,c2,a,A,mu,K,gamma,dis_mode);
+            [t,y]=ode45('dem_resource_dispersal',tspan,y0,options,n,1,c,c2,a,A,mu,R_0,gamma,dis_mode);
             state(:,1)=y(length(t),1:n)';
             state(:,2)=y(length(t),n+1:2*n)';
 
@@ -88,9 +84,9 @@ for loop=1:loopnum
             state(state<0)=0;
 
             tot_num=tot_num+1;
-            tot_time=tot_time+mintau;
+            tot_time=tot_time+next_event_time;
 
-            if mintau==Inf  %% which means all Ns = 0
+            if next_event_time==Inf  %% which means all Ns = 0
                 break
             end
 
@@ -109,17 +105,17 @@ for loop=1:loopnum
 
            N1=state(:,1);
             R=state(:,2);
-            growth=gamma*N1.*e1*mu.*R./(K+R);
-            death=gamma*N1*m;
+            growth=gamma*N1.*e1*mu.*R./(R_0+R);
+            death=gamma*N1*d;
             propen=[growth; death];
 
             time_rand=unifrnd(0, 1, 2*n, 1);
-            tau=abs(log(time_rand)./propen);
-            [mintau, minindex]=min(tau);
+            event_waits=abs(log(time_rand)./propen);
+            [next_event_time, minindex]=min(event_waits);
 
-            tspan=[0 mintau];
+            tspan=[0 next_event_time];
             y0=[state(:,1);state(:,2)];
-            [t,y]=ode45('dem_resource_dispersal',tspan,y0,options,n,1,c,c2,a,A,mu,K,gamma,dis_mode);
+            [t,y]=ode45('dem_resource_dispersal',tspan,y0,options,n,1,c,c2,a,A,mu,R_0,gamma,dis_mode);
             state(:,1)=y(length(t),1:n)';
             state(:,2)=y(length(t),n+1:2*n)';
 
@@ -137,9 +133,9 @@ for loop=1:loopnum
             num2=num2+1;
             state_valid(num2)=sum(state(:,1));
 
-            real_time(c_index, loop)=real_time(c_index, loop)+mintau;
+            real_time(c_index, loop)=real_time(c_index, loop)+next_event_time;
 
-            if mintau==Inf  %% which means all Ns = 0
+            if next_event_time==Inf  %% which means all Ns = 0
                 break
             end
 

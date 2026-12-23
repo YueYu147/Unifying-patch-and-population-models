@@ -6,17 +6,15 @@ tic
 r_m=1;
 K_m=100;
 
-d=0.1; %% death rate
+d=0.1;   %%% per-capita background mortality of the single species (main text Eq. 2)
 
 % dispersal
 dis_mode=0;
-loopnum=1000;   %% the number of replicate runs
-max_time=100;   %% the burn-in duration
-
-%%% corresoponds to 6~8e4 birth/death events
-valid_num=1e3;   %% the number of subsequent birth or death events after which total abundance is recorded
-c_tot=-5:0.5:2;
-c_total=10.^c_tot;
+loopnum=1000;   %%% independent replicate runs per dispersal rate (Appendix S1, Section S3)
+max_time=100;   %%% burn-in threshold in model time units, not an event count
+valid_num=1e3;   %%% post-burn-in birth/death events per run; record total abundance after each event
+c_tot=-5:0.5:2;   %%% log10(m_1) grid (main text Eq. 3)
+c_total=10.^c_tot;   %%% m_1, per-capita dispersal rate
 
 % % colonization
 % dis_mode=1;
@@ -27,9 +25,7 @@ c_total=10.^c_tot;
 % c_total=10.^c_tot;
 
 n=5;
-h=0; 
-%%%% scenario 1: h=0;
-%%%% scenario 3: h=0.3;
+h=0;   %%% TEM_dem: homogeneous patches; use h=0.3 for SPA_TEM_dem
 
 K=K_m*ones(n,1)+h*K_m*(-2:2)';  %%% to be adjusted if n \neq 5
 r=r_m*ones(n,1)+h*0.8*r_m*(-2:2)';  %%% to be adjusted if n \neq 5
@@ -64,10 +60,10 @@ for loop=1:loopnum
             propen=[birth; death];
 
             time_rand=unifrnd(0, 1, 2*n, 1);
-            tau=abs(log(time_rand)./propen);
-            [mintau, minindex]=min(tau);
+            event_waits=abs(log(time_rand)./propen);   %%% candidate waiting times
+            [next_event_time, minindex]=min(event_waits);
 
-            tspan=[0 mintau];
+            tspan=[0 next_event_time];
             y0=state;
             [t,y]=ode45('dem_LV_dispersal',tspan,y0,options,n,1,c,c2,dis_mode);
             state=y(length(t),1:n)';
@@ -85,9 +81,9 @@ for loop=1:loopnum
             state(state<0)=0;
 
             tot_num=tot_num+1;
-            tot_time=tot_time+mintau;
+            tot_time=tot_time+next_event_time;
 
-            if mintau==Inf  %% which means all Ns = 0
+            if next_event_time==Inf  %% which means all Ns = 0
                 break
             end
 
@@ -110,10 +106,10 @@ for loop=1:loopnum
             propen=[birth; death];
 
             time_rand=unifrnd(0, 1, 2*n, 1);
-            tau=abs(log(time_rand)./propen);
-            [mintau, minindex]=min(tau);
+            event_waits=abs(log(time_rand)./propen);
+            [next_event_time, minindex]=min(event_waits);
 
-            tspan=[0 mintau];
+            tspan=[0 next_event_time];
             y0=state;
             [t,y]=ode45('dem_LV_dispersal',tspan,y0,options,n,1,c,c2,dis_mode);
             state=y(length(t),1:n)';
@@ -133,9 +129,9 @@ for loop=1:loopnum
             num2=num2+1;
             state_valid(num2)=sum(state);
 
-            real_time(c_index, loop)=real_time(c_index, loop)+mintau;
+            real_time(c_index, loop)=real_time(c_index, loop)+next_event_time;
 
-            if mintau==Inf  %% which means all Ns = 0
+            if next_event_time==Inf  %% which means all Ns = 0
                 break
             end
 

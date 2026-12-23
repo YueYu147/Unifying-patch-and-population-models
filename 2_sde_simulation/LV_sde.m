@@ -1,4 +1,8 @@
 function output = LV_sde(n_sp,n,r,K,d1,d2,c1,c2,dis_mode,rho,sigma, rho_sp)
+% Main text Eqs. 2-3 and Appendix S1, Section S2.
+% r and K store r_i and K_i; c1 and c2 correspond to m_1 and m_2.
+% rho is rho_E (between patches); rho_sp is rho_S (between species).
+% sigma is the environmental noise standard deviation.
 
 if dis_mode==0  %%% dispersal
     mI1=c1;mE1=c1;

@@ -1,4 +1,6 @@
 function dydt = dem_LV_dispersal(t,y,flag,n,n_sp,c1,c2,dis_mode)
+% Between-event dispersal (Appendix S1, Section S3); births and deaths are handled by the caller.
+% c1 and c2 correspond to m_1 and m_2 (main text Eq. 3).
 
 if dis_mode==0  %%% dispersal
     mI1=c1;mE1=c1;

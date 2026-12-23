@@ -5,30 +5,28 @@ tic
 r_m=1;
 K_m=100;
 
-d1=0.1;
-d2=0.25;  
+d1=0.1;     %%% d_1, per-capita background mortality of species 1 (main text Eq. 2)
+d2=0.25;    %%% d_2, per-capita background mortality of species 2 (main text Eq. 2)
 
 %%% dispersal
 dis_mode=0;
-c_tot=-5:0.5:2;
+c_tot=-5:0.5:2;   %%% log10 dispersal-rate grid shared by both species (main text Eq. 3)
 
 % %%% colonization
 % dis_mode=1;
 % c_tot=-4:0.2:-1;
 
-c1_total=10.^c_tot;
-c2_total=10.^c_tot;
+c1_total=10.^c_tot;   %%% m_1, per-capita dispersal rate of species 1
+c2_total=10.^c_tot;   %%% m_2, per-capita dispersal rate of species 2
 
 n=5;
-h=0;
-%%%% scenario 1: h=0;
-%%%% scenario 3: h=0.3;
+h=0;   %%% TEM_dem: homogeneous patches; use h=0.3 for SPA_TEM_dem
 
 K=K_m*ones(n,1)+h*K_m*(-2:2)';  %%% to be adjusted if n \neq 5
 r=r_m*ones(n,1)+h*0.8*r_m*(-2:2)';  %%% to be adjusted if n \neq 5
 
-loopnum=100;    %% the number of replicate runs
-max_time=100;   %% the burn-in duration
+loopnum=100;    %%% independent replicate runs per dispersal-rate pair (Appendix S1, Section S3)
+max_time=100;   %%% model-time threshold for final abundance; no post-threshold sampling phase
 options=[];
 
 State_Output=nan(length(c1_total), length(c2_total), loopnum, 2);
@@ -63,10 +61,10 @@ for loop=1:loopnum
                 propen=[growth1; growth2; death1; death2];
 
                 time_rand=unifrnd(0, 1, 4*n, 1);
-                tau=abs(log(time_rand)./propen);
-                [mintau, minindex]=min(tau);
+                event_waits=abs(log(time_rand)./propen);   %%% candidate waiting times
+                [next_event_time, minindex]=min(event_waits);
 
-                tspan=[0 mintau];
+                tspan=[0 next_event_time];
                 y0=[state(:,1); state(:,2)];
                 [t,y]=ode45('dem_LV_dispersal',tspan,y0,options,n,2,c1,c2,dis_mode);
                 state=[y(length(t),1:n)' y(length(t),n+1:2*n)'];
@@ -87,9 +85,9 @@ for loop=1:loopnum
                 state(state<0)=0;
 
                 tot_num=tot_num+1;
-                tot_time=tot_time+mintau;
+                tot_time=tot_time+next_event_time;
 
-                if mintau==Inf  %% which means all Ns = 0
+                if next_event_time==Inf  %% which means all Ns = 0
                     break
                 end
 
